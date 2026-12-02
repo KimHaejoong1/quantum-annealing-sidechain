@@ -17,7 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     input_arguments(parser)
     parser.add_argument("--backend", choices=["qpu", "exact"], default="exact")
-    parser.add_argument("--rules", nargs="+", choices=["UBP", "EA-MQCP", "MQCP"],
+    parser.add_argument("--rules", nargs="+", choices=["UBP", "EA-MQCP", "MQCP", "VLM"],
                         default=["UBP", "EA-MQCP", "MQCP"])
     parser.add_argument("--lambdas", nargs="+", type=float, help="Override rules with explicit values")
     parser.add_argument("--norm-target", type=float, default=None)
@@ -95,6 +95,8 @@ def main():
                     "applied_chain_strength": applied_cs, "embedding": embedding,
                     "embedding_seed": args.embedding_seed if qpu is not None else None,
                     "solver": qpu.solver.id if qpu is not None else None,
+                    "graph_id": getattr(qpu.solver, "graph_id", None) if qpu is not None else None,
+                    "problem_id": response.info.get("problem_id"),
                     "auto_scale": True if qpu is not None else None,
                     "num_reads_requested": args.num_reads if qpu is not None else None,
                     "anneal_time_us": args.anneal_time if qpu is not None else None,
